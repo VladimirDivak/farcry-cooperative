@@ -1,0 +1,4 @@
+_Title_="Far Cry Cooperative"
+_Author_="VDA"
+_Website_=""
+_Description_="Cooperative multiplayer mod for Far Cry.\n2-4 players can play campaign missions together.\nDowned players can be revived by teammates.\nThree difficulty levels available."
