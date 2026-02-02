@@ -87,16 +87,6 @@ farcry-cooperative/
 │       ├── Multiplayer/      # Mode registration
 │       └── GUI/              # Interface
 │
-├── references/               # Reference materials
-│   ├── ContestIsle/          # Reference COOP mod (1279 files)
-│   ├── CryENGINE_MOD_SDK/    # SDK version 1.4
-│   └── SCRIPTS/              # Original Far Cry scripts
-│
-├── source-code/              # C++ engine source code
-│   ├── CryGame/              # Game logic
-│   ├── CryNetwork/           # Network code
-│   └── ...                   # Other engine systems
-│
 └── docs/                     # Documentation
     ├── scripts-overview.md
     ├── scripts-key-systems.md
@@ -107,8 +97,8 @@ farcry-cooperative/
 
 - **Scripting Language**: Lua
 - **Engine**: CryENGINE 1 (Far Cry MOD SDK 1.4)
-- **C++**: Visual Studio 2005 (for engine compilation)
 - **Network Model**: Client-Server (UDP, RakNet)
+- **Mod Format**: Script overrides and asset packs
 
 ### Mod Architecture
 
@@ -149,11 +139,19 @@ INTERMISSION -- Map transition
 
 ### Getting Started
 
-#### 1. Study References
+#### 1. Development Resources
 
-- **ContestIsle** (`references/ContestIsle/`) - reference COOP mod implementation
-- **Original Scripts** (`references/SCRIPTS/`) - base game logic
-- **SDK Documentation** (`references/CryENGINE_MOD_SDK/Docs/`) - guides for all systems
+For development, you'll need the following materials (not included in this repository due to copyright):
+
+- **CryENGINE MOD SDK 1.4** - Official modding SDK from Crytek
+  - Download from Far Cry modding communities or archive sites
+  - Contains documentation, tools, and examples
+- **ContestIsle COOP Mod** - Reference implementation of cooperative gameplay
+  - Study this mod to understand COOP mechanics
+  - Available in Far Cry modding communities
+- **Original Far Cry Scripts** - Located in your game installation
+  - Path: `<FarCry_Install>/Scripts/`
+  - Essential for understanding base game mechanics
 
 #### 2. Environment Setup
 
@@ -183,10 +181,10 @@ FarCry.exe -DEVMODE -MOD:farcry-cooperative
 - Player behavior in `Scripts/Default/Entities/PLAYER/`
 - Map scripts in `Levels/<map>/`
 
-#### ❌ What Not to Touch (unless absolutely necessary):
-- Core render/physics (CryGame, Cry3DEngine, CryPhysics)
-- Network core (CryNetwork)
-- AI system (can extend, but carefully)
+#### ❌ What Not to Touch:
+- Base multiplayer scripts (modify only through inheritance)
+- Core game entities (unless necessary for COOP mechanics)
+- Network synchronization timing (can break multiplayer)
 
 ### Client-Server Communication
 
@@ -267,6 +265,14 @@ gr_TimeLimit = 60  -- Mission time limit
 - [scripts-overview.md](./docs/scripts-overview.md) - Script system architecture
 - [scripts-key-systems.md](./docs/scripts-key-systems.md) - Key runtime systems
 - [gui-scripted-ui.md](./docs/gui-scripted-ui.md) - GUI creation
+
+### Where to Find Reference Materials
+
+Due to copyright restrictions, reference materials are not included in this repository. You can find them:
+
+- **CryENGINE MOD SDK** - Search for "Far Cry MOD SDK 1.4" on modding forums
+- **ContestIsle Mod** - Available on Far Cry modding communities and archives
+- **Far Cry Source Code** - Available on GitHub and other code repositories (for study purposes only)
 
 ### Contributing
 
